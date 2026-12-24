@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% block title %}{{ title | default('Sign in') }} · Decision Gateway{% endblock %}</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="icon" href="data:,">
+  {% block assets %}<script type="module" src="/assets/console.js"></script>{% endblock %}
+</head>
+<body{% if page is defined %} data-page="{{ page }}"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  {% block body %}{% endblock %}
+</body>
+</html>

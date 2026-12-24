@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="wordmark" href="/console"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span>Decision Gateway</a>
+    <nav class="navigation" aria-label="Workspace">
+      <span class="nav-heading">Workspace</span>
+      {% for name, (url, label, template) in pages.items() %}
+      <a href="{{ url }}"{% if page == name or (page == 'openrouter' and name == 'providers') %} aria-current="page"{% endif %}>
+        <span class="nav-icon" aria-hidden="true">{{ {'overview':'◫', 'providers':'◇', 'keys':'⊡'}[name] }}</span>{{ label }}
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/">Home</a>
+      <a href="/docs"><span aria-hidden="true">↗</span> API reference</a>
+    </div>
+  </aside>
+  <div class="shell-main">
+    <header class="topbar">
+      <button type="button" class="button secondary compact menu-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <span class="breadcrumb">{{ title }}</span>
+      <button type="button" class="button secondary compact" id="logout">Sign out</button>
+    </header>
+    <main id="main" class="page-content">
+      {% block page_heading %}<h1>{{ title }}</h1>{% endblock %}
+      <p class="lead">{% block introduction %}{% endblock %}</p>
+      <p id="console-message" class="message" role="status" hidden></p>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

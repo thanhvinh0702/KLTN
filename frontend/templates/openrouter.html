@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block page_heading %}
+<a class="link-button provider-back" href="/console/providers">← All providers</a>
+<div class="provider-detail-heading">
+  <img src="/assets/providers/openrouter.png" alt="" width="54" height="42">
+  <h1>{{ title }}</h1>
+</div>
+{% endblock %}
+{% block introduction %}Manage your connection and the model names exposed by the gateway.{% endblock %}
+{% block content %}
+<section class="card provider-section" aria-labelledby="connections-heading">
+  <div class="card-header">
+    <div>
+      <h2 id="connections-heading">Connections</h2>
+      <p>One OpenRouter API key is used for all OpenRouter models.</p>
+    </div>
+    <button type="button" class="button primary compact" id="open-provider" aria-haspopup="dialog">Add API key</button>
+  </div>
+  <div class="provider-connection">
+    <strong>OpenRouter API key</strong>
+    <span class="tag" id="provider-status">Loading…</span>
+  </div>
+</section>
+
+<section class="card provider-section" aria-labelledby="models-heading">
+  <div class="card-header">
+    <div>
+      <h2 id="models-heading">Available Models</h2>
+      <p>Copy a model name into <code>model_name</code>. Add models here to save them for later.</p>
+    </div>
+    <button type="button" class="button secondary compact" id="open-model" aria-haspopup="dialog">＋ Add model</button>
+  </div>
+  <ul class="provider-models" id="provider-models" aria-label="OpenRouter models"></ul>
+</section>
+
+<dialog class="card provider-dialog" id="provider-dialog" aria-labelledby="provider-heading">
+  <h2 id="provider-heading">Connect OpenRouter</h2>
+  <form id="provider-form">
+    <input type="hidden" name="provider" value="openrouter">
+    <label for="provider-key">OpenRouter API key</label>
+    <div class="password-field">
+      <input name="api_key" id="provider-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…" required maxlength="512" autofocus>
+      <button type="button" class="text-action" data-show="provider-key" aria-pressed="false">Show</button>
+    </div>
+    <p id="provider-message" class="message" role="status" hidden></p>
+    <div class="form-actions">
+      <button type="submit" class="button primary">Save connection</button>
+      <button type="button" class="button secondary" id="cancel-provider">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="card provider-dialog" id="model-dialog" aria-labelledby="add-model-heading">
+  <h2 id="add-model-heading">Add an OpenRouter model</h2>
+  <form id="provider-model-form">
+    <label for="provider-model-id">OpenRouter model ID</label>
+    <input name="model_id" id="provider-model-id" placeholder="author/model-name" required maxlength="190" autocomplete="off" spellcheck="false" autofocus>
+    <p id="model-message" class="message" role="status" hidden></p>
+    <div class="form-actions">
+      <button type="submit" class="button primary">Add model</button>
+      <button type="button" class="button secondary" id="cancel-model">Cancel</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+  "state": "I was charged twice this month. Please refund the duplicate charge.",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this request?",
+      "criteria": {
+        "billing": "Charges, payments, invoices, and refunds",
+        "technical": "Application crashes and technical faults",
+        "shipping": "Delivery, parcels, and shipping issues"
+      }
+    }
+  }
+}

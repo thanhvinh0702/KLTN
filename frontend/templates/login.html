@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<main id="main" class="login-page">
+  <div class="login-card">
+    <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span>Decision Gateway</a>
+    <h1>Sign in</h1>
+    <p>Manage provider connections and gateway API keys.</p>
+    {% if default_password %}
+    <p class="password-hint">Default password <code>{{ default_password }}</code></p>
+    {% endif %}
+    <form id="login-form" data-destination="{{ destination }}">
+      <label for="admin-password">Password</label>
+      <input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="256" autofocus>
+      <p class="message" id="login-message" role="status" hidden></p>
+      <button type="submit" class="button primary">Sign in</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

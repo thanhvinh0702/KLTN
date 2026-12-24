@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block introduction %}Choose a provider to connect it to your gateway.{% endblock %}
+{% block content %}
+<div class="provider-grid">
+  <a class="card provider-card" href="/console/providers/openrouter" aria-label="Manage OpenRouter" aria-describedby="provider-status">
+    <span class="provider-art"><img src="/assets/providers/openrouter.png" alt="" width="106" height="83"></span>
+    <span class="provider-card-body">
+      <span class="provider-card-heading"><strong>OpenRouter</strong><span class="tag" id="provider-status">Loading…</span></span>
+      <span class="provider-description">Route requests to models on OpenRouter.</span>
+      <span class="link-button">Manage provider <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</div>
+{% endblock %}

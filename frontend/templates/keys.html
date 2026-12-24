@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block introduction %}Issue one gateway key per client or benchmark. Requests use this key as their Bearer token.{% endblock %}
+{% block content %}
+<section class="card form-card" aria-labelledby="new-key-heading">
+  <h2 id="new-key-heading">Create a gateway key</h2>
+  <form id="key-form" class="inline-form">
+    <label for="key-name">Key name<input name="name" id="key-name" placeholder="MMDM benchmark" required maxlength="80"></label>
+    <button class="button primary" type="submit">Create key</button>
+  </form>
+  <div class="secret-box" id="secret-box" hidden>
+    <label for="created-key">Copy your key now. It is shown once.</label>
+    <div class="password-field"><input id="created-key" type="text" readonly><button class="text-action" id="copy-key" type="button">Copy</button></div>
+    <button class="text-action" id="dismiss-key" type="button">Dismiss</button>
+  </div>
+</section>
+<section class="card records-card" aria-labelledby="issued-heading">
+  <h2 id="issued-heading">Issued keys</h2>
+  <ul class="records" id="key-list" aria-label="Issued keys"></ul>
+  <p id="keys-empty" class="empty-state">Loading keys…</p>
+</section>
+{% endblock %}

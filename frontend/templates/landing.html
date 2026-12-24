@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Decision Gateway{% endblock %}
+{% block assets %}
+  <meta name="description" content="One endpoint for your decision models. Connect OpenRouter, issue gateway keys, and route decision requests.">
+  <link rel="stylesheet" href="/assets/landing.css">
+{% endblock %}
+{% block body %}
+<div class="landing">
+  <header class="landing-header landing-wrap">
+    <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span>Decision Gateway</a>
+    <nav class="desktop-nav" aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/docs">API reference</a>
+      <a class="button primary" href="/console">Open console</a>
+    </div>
+    <details class="mobile-nav">
+      <summary class="button secondary compact">Menu</summary>
+      <nav aria-label="Site">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="/docs">API reference</a>
+      </nav>
+    </details>
+  </header>
+
+  <main id="main">
+    <section class="landing-wrap landing-hero">
+      <div>
+        <h1>One endpoint.<br>Your models.</h1>
+        <p class="hero-description">Create gateway keys, connect OpenRouter, and route decision requests from one console.</p>
+        <div class="landing-actions">
+          <a class="button primary" href="/console">Open console</a>
+          <a class="button secondary" href="/docs">View API docs</a>
+        </div>
+        <p class="credential-note"><span aria-hidden="true">◇</span> Provider credentials stay on your gateway.</p>
+        <dl class="hero-facts">
+          <div><dt>Provider</dt><dd>1</dd></div>
+          <div><dt>Compression strategies</dt><dd>4</dd></div>
+          <div><dt>Key types</dt><dd>2</dd></div>
+        </dl>
+      </div>
+      <img class="hero-illustration" src="/assets/images/decision-gateway.webp" width="1402" height="1122"
+           alt="A structured request passes through authentication, optional compression, and routing. Example decisions include a selected option, a score, or abstention."
+           fetchpriority="high">
+    </section>
+
+    <div class="landing-wrap stack-strip">
+      <p>Works with your decision stack</p>
+      <ul>
+        <li>OpenRouter</li><li>Cloudflare</li><li>Liquid AI</li>
+        <li>Python</li><li>curl</li><li>HTTP</li>
+      </ul>
+    </div>
+
+    <section id="features" class="landing-wrap landing-section">
+      <header class="section-heading">
+        <h2>Control how decisions are served.</h2>
+        <p>Manage credentials once and select a decision model with each request.</p>
+      </header>
+      <div class="feature-row">
+        <div class="feature-demo"><span>Client</span><b aria-hidden="true">→</b><span class="highlight">Gateway</span><b aria-hidden="true">→</b><span>OpenRouter</span></div>
+        <div>
+          <h3>Connect your provider</h3>
+          <p>Save your OpenRouter key once. The gateway uses it to authenticate requests to OpenRouter.</p>
+          <a class="link-button" href="/console/providers">Manage provider <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-demo feature-key"><div>Authorization</div><code>Bearer dg_••••••••</code><small>Example request header</small></div>
+        <div>
+          <h3>Issue dedicated gateway keys</h3>
+          <p>Create a key for each benchmark or integration. Revoke it from the console when access is no longer needed.</p>
+          <a class="link-button" href="/console/keys">Manage API keys <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-demo"><span class="highlight"><code>openrouter/cloudflare/clef-flash</code></span><b aria-hidden="true">→</b><span>OpenRouter</span></div>
+        <div>
+          <h3>Choose the model in each request</h3>
+          <p>Send the model name with its provider prefix. The gateway selects the provider and forwards the request.</p>
+          <a class="link-button" href="/console/providers/openrouter#models-heading">Browse models <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="landing-wrap landing-section landing-split">
+      <header>
+        <h2>From key to request.</h2>
+        <p>Three steps to your first routed decision.</p>
+      </header>
+      <ol class="workflow-steps">
+        <li><strong>Connect OpenRouter</strong><p>Sign in and save the provider API key.</p></li>
+        <li><strong>Create a gateway key</strong><p>Use it to authenticate requests to your gateway.</p></li>
+        <li><strong>Call the gateway</strong><p>Send your model name and decision payload to <code>POST /v1/systemone</code>.</p></li>
+      </ol>
+    </section>
+
+    <section class="landing-wrap landing-section">
+      <h2>Example workflows</h2>
+      <div class="workflow-examples">
+        <article><p>Change the model name between benchmark runs while keeping the same endpoint.</p><h3>Benchmark workflow</h3></article>
+        <article><p>Give each integration its own key so you can revoke access independently.</p><h3>Access management</h3></article>
+        <article><p>Choose a compression strategy per request to compare model outcomes.</p><h3>Compression workflow</h3></article>
+      </div>
+    </section>
+
+    <section id="pricing" class="landing-wrap landing-section">
+      <header class="section-heading">
+        <h2>Know what you pay for.</h2>
+        <p>Gateway usage depends on where the decision model runs.</p>
+      </header>
+      <div class="pricing-grid">
+        <article>
+          <p>Gateway</p><h3>Self-hosted</h3>
+          <p>Run the gateway on your own infrastructure.</p>
+          <a class="button secondary compact" href="/docs">View API</a>
+          <ul><li>Gateway keys</li><li>Local infrastructure costs</li></ul>
+        </article>
+        <article class="featured-price">
+          <p>OpenRouter</p><h3>Pay per use</h3>
+          <p>Use the model rates and balance on your OpenRouter account.</p>
+          <a class="button primary compact" href="/console/providers">Connect OpenRouter</a>
+          <ul><li>Bring your own provider key</li><li>Select a model per request</li></ul>
+        </article>
+        <article>
+          <p>Compression</p><h3>Optional</h3>
+          <p>Compress request state before forwarding it to your selected model.</p>
+          <a class="button secondary compact" href="/docs">See request API</a>
+          <ul><li>Random, LLMLingua-2, LEAN, and Sentinel</li><li>Local compression compute</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="landing-wrap landing-section landing-split">
+      <header>
+        <h2>Questions about the gateway.</h2>
+        <a class="link-button" href="/docs">Open API reference <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="faqs">
+        <details><summary>How do I sign in?</summary><p>Select Open console and enter the admin password.</p></details>
+        <details><summary>Which API key should my client use?</summary><p>Send your gateway API key in the Authorization header as a bearer token.</p></details>
+        <details><summary>How do I choose a model?</summary><p>Send a name like <code>openrouter/cloudflare/clef-flash</code> in the <code>model_name</code> field. The Available Models list has names ready to copy.</p></details>
+        <details><summary>Where is my OpenRouter key stored?</summary><p>The gateway encrypts the provider key and stores it in PostgreSQL.</p></details>
+        <details><summary>Can I revoke a gateway key?</summary><p>Use Revoke in the API keys page to disable an existing key.</p></details>
+        <details><summary>Can I compress a decision request?</summary><p>Set <code>compress</code> to <code>true</code> and choose a <code>compression_strategy</code> in your request.</p></details>
+      </div>
+    </section>
+
+    <section class="landing-closing">
+      <div class="landing-wrap">
+        <h2>Ready to route your first decision?</h2>
+        <div class="landing-actions">
+          <a class="button secondary" href="/console">Open console</a>
+          <a class="button closing-docs" href="/docs">View API docs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-wrap landing-footer">
+    <div>
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span>Decision Gateway</a>
+      <p>A self-hosted gateway for decision models.</p>
+    </div>
+    <nav aria-label="Product"><strong>Product</strong><a href="#features">Features</a><a href="#workflow">Workflow</a></nav>
+    <nav aria-label="Console"><strong>Console</strong><a href="/console/keys">API keys</a><a href="/console/providers">Providers</a></nav>
+    <nav aria-label="Resources"><strong>Resources</strong><a href="/docs">API reference</a><a href="https://openrouter.ai/models">OpenRouter models</a></nav>
+  </footer>
+</div>
+{% endblock %}

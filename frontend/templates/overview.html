@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block introduction %}Connect a provider and call the gateway using your API key and model name.{% endblock %}
+{% block content %}
+<div class="stats">
+  <a class="stat" href="/console/providers"><span>Provider</span><strong id="provider-stat">—</strong><span>Manage connection <b aria-hidden="true">↗</b></span></a>
+  <a class="stat" href="/console/keys"><span>Gateway API keys</span><strong id="key-stat">—</strong><span>Manage keys <b aria-hidden="true">↗</b></span></a>
+</div>
+<div class="overview-grid">
+  <section class="card" aria-labelledby="setup-heading">
+    <h2 id="setup-heading">Set up the gateway</h2>
+    <ol class="setup">
+      <li><a href="/console/providers">Connect OpenRouter</a><span id="provider-step">Save a provider key</span></li>
+      <li><a href="/console/keys">Create a gateway key</a><span id="key-step">Authenticate client requests</span></li>
+      <li><a href="/console/providers/openrouter#models-heading">Choose an OpenRouter model</a><span>Copy the model name with its provider prefix</span></li>
+    </ol>
+  </section>
+  <section class="card endpoint-card" aria-labelledby="endpoint-heading">
+    <h2 id="endpoint-heading">Decision endpoint</h2>
+    <p>Use a gateway key as the Bearer token and set <code>model_name</code> to <code>openrouter/cloudflare/clef-flash</code> or another OpenRouter model.</p>
+    <dl><div><dt>Method</dt><dd>POST</dd></div><div><dt>Path</dt><dd><code>/v1/systemone</code></dd></div></dl>
+    <a class="link-button" href="/docs">View API reference ↗</a>
+  </section>
+</div>
+{% endblock %}
