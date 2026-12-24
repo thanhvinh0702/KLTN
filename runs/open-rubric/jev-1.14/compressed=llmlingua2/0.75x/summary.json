@@ -1,0 +1,44 @@
+{
+  "task_counts": {
+    "choice": 100
+  },
+  "accuracy": 0.59,
+  "accuracy_samples": 100,
+  "exact_top_n_match": null,
+  "exact_top_n_samples": 0,
+  "ece": 0.08859999999999997,
+  "ece_bins": 10,
+  "ece_samples": 100,
+  "brier_score": null,
+  "brier_coverage": null,
+  "brier_samples": 0,
+  "samples": 100,
+  "status_counts": {
+    "ok": 100
+  },
+  "latency_ms": {
+    "samples": 100,
+    "mean": 1349.4488072299646,
+    "p95": 1934.77362700105
+  },
+  "usage": {
+    "input_tokens": {
+      "total": 134045,
+      "samples": 100
+    },
+    "output_tokens": {
+      "total": 3400,
+      "samples": 100
+    }
+  },
+  "benchmark": "mmdm",
+  "input": "data/open-rubric/open-rubric-100.jsonl",
+  "base_url": "http://127.0.0.1:8000/v1/systemone",
+  "model": null,
+  "tasks": null,
+  "limit": null,
+  "concurrency": 8,
+  "planned_samples": 100,
+  "wall_seconds": 19.731980151000243,
+  "samples_per_second": 5.06791509188351
+}
