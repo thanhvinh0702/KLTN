@@ -1,0 +1,48 @@
+{
+  "task_counts": {
+    "choice": 4048,
+    "multichoice": 631,
+    "score": 663,
+    "noul": 106
+  },
+  "accuracy": 0.48249027237354086,
+  "accuracy_samples": 4112,
+  "exact_top_n_match": 0.14375987361769352,
+  "exact_top_n_samples": 633,
+  "ece": 0.18568956994562674,
+  "ece_bins": 10,
+  "ece_samples": 4046,
+  "brier_score": 0.4930528840899355,
+  "brier_coverage": 1.0,
+  "brier_samples": 703,
+  "samples": 5448,
+  "status_counts": {
+    "ok": 5354,
+    "request_error": 94
+  },
+  "latency_ms": {
+    "samples": 5354,
+    "mean": 1340.0719666275656,
+    "p95": 3156.639828000152
+  },
+  "usage": {
+    "input_tokens": {
+      "total": 10180499,
+      "samples": 5354
+    },
+    "output_tokens": {
+      "total": 633270,
+      "samples": 5354
+    }
+  },
+  "benchmark": "mmdm",
+  "input": "data/mmdm/mmdm.jsonl",
+  "base_url": "http://127.0.0.1:8000/v1/systemone",
+  "model": null,
+  "tasks": null,
+  "limit": null,
+  "concurrency": 4,
+  "planned_samples": 5448,
+  "wall_seconds": 2012.7751707820003,
+  "samples_per_second": 2.7067106545652346
+}

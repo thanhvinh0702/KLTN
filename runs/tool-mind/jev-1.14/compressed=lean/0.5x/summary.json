@@ -1,0 +1,45 @@
+{
+  "task_counts": {
+    "choice": 270,
+    "multichoice": 30
+  },
+  "accuracy": 0.7777777777777778,
+  "accuracy_samples": 270,
+  "exact_top_n_match": 0.7333333333333333,
+  "exact_top_n_samples": 30,
+  "ece": 0.13214814814814832,
+  "ece_bins": 10,
+  "ece_samples": 270,
+  "brier_score": null,
+  "brier_coverage": null,
+  "brier_samples": 0,
+  "samples": 300,
+  "status_counts": {
+    "ok": 300
+  },
+  "latency_ms": {
+    "samples": 300,
+    "mean": 2870.0656358099936,
+    "p95": 11164.866243999313
+  },
+  "usage": {
+    "input_tokens": {
+      "total": 1121739,
+      "samples": 300
+    },
+    "output_tokens": {
+      "total": 25486,
+      "samples": 300
+    }
+  },
+  "benchmark": "mmdm",
+  "input": "data/tool-mind/tool-mind-300.jsonl",
+  "base_url": "http://127.0.0.1:8000/v1/systemone",
+  "model": null,
+  "tasks": null,
+  "limit": null,
+  "concurrency": 4,
+  "planned_samples": 300,
+  "wall_seconds": 328.9983868670006,
+  "samples_per_second": 0.9118585743135472
+}
