@@ -18,6 +18,7 @@ from .repository.console import ConsoleRepository
 from .repository.upstream import UpstreamRepository
 from .service.compress import (
     CPCCompressor,
+    HCCCompressor,
     LeanCompressor,
     LLMLingua2Compressor,
     ProvenceCompressor,
@@ -46,6 +47,11 @@ async def lifespan(app: FastAPI):
             {
                 "random": RandomTokenCompressor,
                 "cpc": partial(CPCCompressor, device=settings.cpc_device),
+                "hcc": partial(
+                    HCCCompressor,
+                    device=settings.hcc_device,
+                    checkpoint=settings.hcc_checkpoint,
+                ),
                 "provence": partial(
                     ProvenceCompressor,
                     device=settings.provence_device,
@@ -61,6 +67,7 @@ async def lifespan(app: FastAPI):
                     LLMLingua2Compressor,
                     device=settings.llmlingua_device,
                     batch_size=settings.llmlingua_batch_size,
+                    checkpoint=settings.llmlingua_checkpoint,
                 ),
             },
             console=app.state.console_service,

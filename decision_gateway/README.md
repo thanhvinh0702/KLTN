@@ -16,7 +16,7 @@ DecisionClient → API → DecisionService → UpstreamRepository → model endp
 - `models/console.py` định nghĩa schema request cho phần quản trị.
 - `models/settings.py` định nghĩa cấu hình đã được nạp của gateway.
 - `models/request_metrics.py` lưu thông tin định tuyến, nén và token cho log.
-- `service/compress/` định nghĩa interface nén state và các bộ nén Random, LLMLingua-2, LEAN, Sentinel, CPC và Provence.
+- `service/compress/` định nghĩa interface nén state và các bộ nén Random, LLMLingua-2, LEAN, Sentinel, CPC, Provence và HCC-Dual.
 - `repository/upstream.py` gửi HTTP POST, dùng chung HTTP client cho các request.
 - `repository/console.py` lưu cấu hình và phiên đăng nhập trong PostgreSQL.
 - `config/settings.py` đọc cấu hình gateway.
@@ -48,6 +48,13 @@ Nếu request bỏ qua `compression_strategy`, gateway dùng
 - `llmlingua2` dùng checkpoint mBERT của Microsoft và chuyển `0.3` thành
   `rate=0.7`. Cài thêm `python -m pip install llmlingua`. Model được tải khi
   có request đầu tiên chọn `llmlingua2` và dùng chung trong mỗi tiến trình.
+  `GATEWAY_LLMLINGUA_CHECKPOINT` chọn Hugging Face model ID, thư mục model
+  đã export hoặc file `best.pt`/`last.pt` từ notebook full fine-tuning
+  LLMLingua-2. Mặc định là checkpoint Microsoft gốc. Ví dụ
+  `models/llmlingua2/synthetic-hcc-full-finetune-3epochs/best_model` hoặc
+  `models/llmlingua2/synthetic-hcc-full-finetune-3epochs/best.pt`.
+  Các đường dẫn tương đối tính từ thư mục gốc project. Gateway sử dụng
+  tokenizer local tương ứng với checkpoint.
   Với PyTorch hỗ trợ CUDA, đặt `GATEWAY_LLMLINGUA_DEVICE=cuda` để dùng GPU.
   `GATEWAY_LLMLINGUA_BATCH_SIZE` đặt số đoạn xử lý mỗi lượt trong một request.
   Trên GPU 4 GB có thể bắt đầu với batch `8` và chạy benchmark ở concurrency `1`.
@@ -91,6 +98,21 @@ Nếu request bỏ qua `compression_strategy`, gateway dùng
   hơn mục tiêu. Đặt threshold về `0` để chọn câu theo điểm và ngân sách khi
   benchmark cần so sánh ở tỷ lệ nén gần nhau.
   [Paper Provence](https://arxiv.org/abs/2501.16214) · [Checkpoint và giấy phép](https://huggingface.co/naver/provence-reranker-debertav3-v1)
+- `hcc` sử dụng HCC-Dual đã huấn luyện trên Synthetic HCC trong 3 epoch.
+  Cần `torch`, `transformers`, `tokenizers` và `huggingface_hub` trong môi trường Python.
+  Gateway nạp checkpoint `models/hcc-dual/synthetic-hcc-3epochs/best.pt` và
+  shared LLMLingua-2 encoder từ Hugging Face cache local trong request HCC đầu tiên.
+  Với checkpoint full fine-tuning, gateway nạp thêm `encoder_state_dict`
+  để sử dụng trọng số shared encoder đã được fine-tune.
+  Đặt `GATEWAY_HCC_DEVICE=cuda` để dùng GPU. Mặc định là `cpu`.
+  Có thể đổi checkpoint qua `GATEWAY_HCC_CHECKPOINT`.
+  HCC sử dụng full specification, question prefix tối đa 128 token, global
+  cross-chunk attention và token-level KEEP scores. Với nhiều câu hỏi, lấy
+  điểm KEEP lớn nhất trên mỗi state token. Chọn token theo ngân sách
+  mBERT `1 - compression_ratio` và dựng lại nội dung theo offsets gốc.
+  Nén mức token có thể cắt các record JSONL. Bộ nén giới hạn số chunk theo
+  positional capacity của checkpoint.
+  [Notebook huấn luyện](../notebooks/hcc_dual_training.ipynb).
 
 Số token đo bởi model có thể khác vì backend dùng tokenizer riêng.
 

@@ -10,7 +10,7 @@ from ..models.decision_result import DecisionResult
 from ..models.request_metrics import DecisionRequestMetrics
 from ..models.settings import Settings
 from ..repository.upstream import UpstreamRepository
-from .compress import StateCompressor
+from .compress import CompressionInputError, StateCompressor
 from .console import ConsoleService
 
 logger = getLogger(__name__)
@@ -103,6 +103,8 @@ class DecisionService:
                 upstream_payload["state"] = await to_thread(
                     compressor.compress, state, ratio, questions=questions
                 )
+            except CompressionInputError as exc:
+                raise InvalidDecisionRequest(str(exc)) from exc
             finally:
                 metrics.compression_ms = round((perf_counter() - started) * 1000, 1)
 

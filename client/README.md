@@ -72,7 +72,7 @@ tiền tố provider, ví dụ `openrouter/cloudflare/clef-flash`.
 `DECISION_COMPRESS` nhận `true` hoặc `false`, mặc định là `false`.
 Tỷ lệ nén từ 0 đến 1 và biểu thị phần token bỏ đi. Giá trị truyền trực tiếp
 trong payload ưu tiên hơn cấu hình mặc định.
-Đặt `DECISION_COMPRESSION_STRATEGY` thành `random`, `llmlingua2`, `lean`, `sentinel`, `cpc` hoặc `provence` để chọn
+Đặt `DECISION_COMPRESSION_STRATEGY` thành `random`, `llmlingua2`, `lean`, `sentinel`, `cpc`, `provence` hoặc `hcc` để chọn
 cho cả benchmark. Để trống để dùng mặc định của endpoint. Khi gọi từ Python,
 có thể truyền `compression_strategy="llmlingua2"` vào `system_one()`.
 
