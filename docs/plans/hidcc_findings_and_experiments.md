@@ -2,6 +2,8 @@
 
 Cập nhật 30/12/2026.
 
+> Bước 0 đã được thực hiện một phần: có dữ liệu mới (synthetic-hcc-v2) và spec-anchor train lại 1 seed, nhưng nó không học được phụ thuộc liên chunk trên dữ liệu này. Kết quả và các bước tiếp theo nằm trong [kế hoạch v5](hidcc_v5_plan.md).
+
 ## Tóm tắt
 
 - **Kiến trúc tạm chọn:** 16 slot + anchor cho state, và mỗi câu state đọc slot + anchor của specification (tối đa 512 token). Tài liệu gọi bản này là **spec-anchor**, mô tả trong [tài liệu v4](../v4/hierarchical_cross_chunk_architecture_v4.md). Mới có 1 seed.
