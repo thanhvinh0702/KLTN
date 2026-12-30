@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="1760" viewBox="0 0 1330 1760"><defs><marker id="ak" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#111318"/></marker><marker id="av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7c4dcc"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M720,158 L720,136" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="158" width="260" height="38" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M720,222 L720,198" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="222" width="260" height="42" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M720,342 L720,266" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M720,342 L720,266" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="342" width="260" height="40" rx="8" fill="#d9ecd4" stroke="#6ea544" stroke-width="2"/>
+<path d="M720,400 L720,384" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="720" cy="415" r="15" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M713,415h14M720,408v14" stroke="#111318" stroke-width="2"/>
+<path d="M720,450 L720,432" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="450" width="260" height="70" rx="8" fill="#fff0c9" stroke="#d9a227" stroke-width="2"/>
+<path d="M720,565 L720,522" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="720" cy="535" r="3.6" fill="#111318"/>
+<path d="M720,535 L878,535 Q890,535 890,523 L890,427 Q890,415 878,415 L737,415" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="565" width="260" height="40" rx="8" fill="#d9ecd4" stroke="#6ea544" stroke-width="2"/>
+<path d="M720,627 L720,607" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="720" cy="642" r="15" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M713,642h14M720,635v14" stroke="#111318" stroke-width="2"/>
+<path d="M720,677 L720,659" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="677" width="260" height="70" rx="8" fill="#d9e8fd" stroke="#5b8bc6" stroke-width="2"/>
+<path d="M640,812 L640,749" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M720,812 L720,749" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M640,800 L640,810 Q640,818 648,818 L712,818 Q720,818 720,810 L720,800" fill="none" stroke="#111318" stroke-width="2"/>
+<circle cx="680" cy="818" r="3.6" fill="#111318"/>
+<path d="M680,885 L680,818" fill="none" stroke="#111318" stroke-width="2"/>
+<path d="M800,793 L800,749" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="800" cy="808" r="15" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M793,808h14M800,801v14" stroke="#111318" stroke-width="2"/>
+<circle cx="800" cy="853" r="14" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M786,853c5,-13 9,-13 14,0s9,13 14,0" fill="none" stroke="#111318" stroke-width="2"/>
+<path d="M800,839 L800,825" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="885" width="520" height="55" rx="8" fill="#ede4fb" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M720,990 L720,942" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="990" width="260" height="70" rx="8" fill="#fff0c9" stroke="#d9a227" stroke-width="2"/>
+<path d="M720,1085 L720,1062" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="1085" width="260" height="50" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M720,1157 L720,1137" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="720" cy="1172" r="15" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M713,1172h14M720,1165v14" stroke="#111318" stroke-width="2"/>
+<circle cx="776" cy="1172" r="14" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M762,1172c5,-13 9,-13 14,0s9,13 14,0" fill="none" stroke="#111318" stroke-width="2"/>
+<path d="M762,1172 L737,1172" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M720,1210 L720,1189" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="1210" width="260" height="70" rx="8" fill="#fddcda" stroke="#cf5450" stroke-width="2"/>
+<path d="M1000,995 L1000,942" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<circle cx="1000" cy="1010" r="15" fill="#fff" stroke="#7c4dcc" stroke-width="2"/><path d="M993,1010h14M1000,1003v14" stroke="#7c4dcc" stroke-width="2"/>
+<circle cx="1056" cy="1010" r="14" fill="#fff" stroke="#7c4dcc" stroke-width="2"/><path d="M1042,1010c5,-13 9,-13 14,0s9,13 14,0" fill="none" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M1042,1010 L1017,1010" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<path d="M1000,1050 L1000,1027" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<rect x="890.0" y="1050" width="220" height="42" rx="8" fill="#ede4fb" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M1000,1114 L1000,1094" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<rect x="890.0" y="1114" width="220" height="56" rx="8" fill="#ede4fb" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M1000,1222 L1000,1172" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<rect x="890.0" y="1222" width="220" height="58" rx="8" fill="#ede4fb" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M720,1500 L720,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="720" cy="1360" r="3.6" fill="#111318"/>
+<path d="M720,1360 L768,1360 Q780,1360 780,1348 L780,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M720,1360 L938,1360 Q950,1360 950,1348 L950,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M900,1360 L1138,1360 Q1150,1360 1150,1348 L1150,654 Q1150,642 1138,642 L737,642" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="780" cy="1360" r="3.6" fill="#111318"/>
+<circle cx="950" cy="1360" r="3.6" fill="#111318"/>
+<circle cx="1150" cy="808" r="3.6" fill="#111318"/>
+<path d="M1150,808 L817,808" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="1000" cy="1197" r="3.6" fill="#7c4dcc"/>
+<path d="M1000,1197 L1133,1197" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<circle cx="1150" cy="1197" r="15" fill="#fff" stroke="#7c4dcc" stroke-width="2"/><path d="M1143,1197h14M1150,1190v14" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M1150,1240 L1150,1214" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M1030,1340 L1012,1340 Q1000,1340 1000,1328 L1000,1282" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<path d="M1030,1340 L1048,1340 Q1060,1340 1060,1328 L1060,1282" fill="none" stroke="#7c4dcc" stroke-width="2" marker-end="url(#av)"/>
+<circle cx="1030" cy="1340" r="3.6" fill="#7c4dcc"/>
+<path d="M256,1500 L256,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="256" cy="1360" r="3.6" fill="#111318"/>
+<path d="M256,1360 L190,1360 Q178,1360 178,1348 L178,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M334,1332 L334,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="126.0" y="1210" width="260" height="70" rx="8" fill="#fddcda" stroke="#cf5450" stroke-width="2"/>
+<path d="M256,1210 L256,1189" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="256" cy="1172" r="15" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M249,1172h14M256,1165v14" stroke="#111318" stroke-width="2"/>
+<circle cx="197" cy="1172" r="14" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M183,1172c5,-13 9,-13 14,0s9,13 14,0" fill="none" stroke="#111318" stroke-width="2"/>
+<path d="M211,1172 L239,1172" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M256,1157 L256,1007" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="256" cy="1072" r="3.6" fill="#111318"/>
+<path d="M256,1072 L190,1072 Q178,1072 178,1060 L178,1007" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M334,1060 L334,1007" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="334" cy="1056" r="3.6" fill="#111318"/>
+<path d="M334,1056 L410,1056 Q422,1056 422,1044 L422,907 Q422,895 410,895 L273,895" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="126.0" y="935" width="260" height="70" rx="8" fill="#d9e8fd" stroke="#5b8bc6" stroke-width="2"/>
+<path d="M256,935 L256,912" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="256" cy="895" r="15" fill="#fff" stroke="#111318" stroke-width="2"/><path d="M249,895h14M256,888v14" stroke="#111318" stroke-width="2"/>
+<path d="M256,878 L256,857" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="126.0" y="815" width="260" height="40" rx="8" fill="#d9ecd4" stroke="#6ea544" stroke-width="2"/>
+<path d="M256,813 L256,790 Q256,778 268,778 L473,778 Q485,778 485,790 L485,1376 Q485,1388 497,1388 L628,1388 Q640,1388 640,1376 L640,1282" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M256,813 L256,790 Q256,778 268,778 L473,778 Q485,778 485,790 L485,1376 Q485,1388 497,1388 L628,1388 Q640,1388 640,1376 L640,1282" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M256,1110 L588,1110" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M256,1110 L588,1110" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M256,1475 L513,1475 Q525,1475 525,1463 L525,1427 Q525,1415 537,1415 L1018,1415 Q1030,1415 1030,1403 L1030,1346" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M256,1475 L513,1475 Q525,1475 525,1463 L525,1427 Q525,1415 537,1415 L1018,1415 Q1030,1415 1030,1403 L1030,1346" fill="none" stroke="#7c4dcc" stroke-width="2"/>
+<path d="M1030,1350 L1030,1340" fill="none" stroke="#7c4dcc" stroke-width="2"/>
+<circle cx="1030" cy="1340" r="3.6" fill="#7c4dcc"/>
+<circle cx="256" cy="1110" r="3.6" fill="#111318"/>
+<circle cx="256" cy="1475" r="3.6" fill="#7c4dcc"/>
+<rect x="126.0" y="1500" width="260" height="60" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M256,1600 L256,1562" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="126.0" y="1600" width="260" height="65" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M256,1690 L256,1667" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="1500" width="260" height="60" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M720,1600 L720,1562" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="590.0" y="1600" width="260" height="65" rx="8" fill="#fff" stroke="#111318" stroke-width="2"/>
+<path d="M720,1690 L720,1667" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M386,1530 L590,1530" fill="none" stroke="#111318" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="416.0" y="1514" width="144" height="32" fill="#fff"/>
+<path d="M386,1633 L588,1633" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="65" y="150" width="382" height="340" rx="18" fill="#fff" stroke="#9aa9c9" stroke-width="2"/>
+<rect x="93.0" y="290" width="34" height="100" rx="5" fill="#f3f7fe" stroke="#9db6dd" stroke-width="1.5"/><rect x="93.0" y="295.0" width="34" height="95.0" rx="5" fill="#a5e3a6" stroke="#3b8f47" stroke-width="1.5"/><rect x="84.0" y="407" width="52" height="32" rx="5" fill="#eef4fe" stroke="#5b8bc6" stroke-width="1.5"/>
+<rect x="151.5" y="290" width="34" height="100" rx="5" fill="#f3f7fe" stroke="#9db6dd" stroke-width="1.5"/><rect x="151.5" y="303.0" width="34" height="87.0" rx="5" fill="#a5e3a6" stroke="#3b8f47" stroke-width="1.5"/><rect x="142.5" y="407" width="52" height="32" rx="5" fill="#eef4fe" stroke="#5b8bc6" stroke-width="1.5"/>
+<rect x="210.0" y="290" width="34" height="100" rx="5" fill="#f3f7fe" stroke="#9db6dd" stroke-width="1.5"/><rect x="210.0" y="376.0" width="34" height="14.000000000000002" rx="5" fill="#a5e3a6" stroke="#3b8f47" stroke-width="1.5"/><rect x="201.0" y="407" width="52" height="32" rx="5" fill="#eef4fe" stroke="#5b8bc6" stroke-width="1.5"/>
+<rect x="268.5" y="290" width="34" height="100" rx="5" fill="#f3f7fe" stroke="#9db6dd" stroke-width="1.5"/><rect x="268.5" y="381.0" width="34" height="9.0" rx="5" fill="#a5e3a6" stroke="#3b8f47" stroke-width="1.5"/><rect x="259.5" y="407" width="52" height="32" rx="5" fill="#eef4fe" stroke="#5b8bc6" stroke-width="1.5"/>
+<rect x="327.0" y="290" width="34" height="100" rx="5" fill="#f3f7fe" stroke="#9db6dd" stroke-width="1.5"/><rect x="327.0" y="314.0" width="34" height="76.0" rx="5" fill="#a5e3a6" stroke="#3b8f47" stroke-width="1.5"/><rect x="318.0" y="407" width="52" height="32" rx="5" fill="#eef4fe" stroke="#5b8bc6" stroke-width="1.5"/>
+<rect x="385.5" y="290" width="34" height="100" rx="5" fill="#f3f7fe" stroke="#9db6dd" stroke-width="1.5"/><rect x="385.5" y="292.0" width="34" height="98.0" rx="5" fill="#a5e3a6" stroke="#3b8f47" stroke-width="1.5"/><rect x="376.5" y="407" width="52" height="32" rx="5" fill="#eef4fe" stroke="#5b8bc6" stroke-width="1.5"/>
+<path d="M228,464 L284,464" fill="none" stroke="#111318" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="65" y="530" width="382" height="128" rx="18" fill="#fff" stroke="#7c4dcc" stroke-width="2"/><rect x="88" y="550" width="30" height="20" rx="4" fill="#ede4fb" stroke="#7c4dcc" stroke-width="2"/>
+<rect x="560" y="300" width="630" height="1150" rx="36" fill="none" stroke="#6ea544" stroke-width="2.6"/>
+<rect x="65" y="720" width="382" height="730" rx="36" fill="none" stroke="#d9a227" stroke-width="2.6"/>
+<rect x="574" y="325" width="602" height="220" rx="26" fill="none" stroke="#111318" stroke-width="1.7" stroke-dasharray="9 6"/>
+<rect x="574" y="545" width="602" height="415" rx="26" fill="none" stroke="#111318" stroke-width="1.7" stroke-dasharray="9 6"/>
+<rect x="574" y="960" width="602" height="476" rx="26" fill="none" stroke="#111318" stroke-width="1.7" stroke-dasharray="9 6"/>
+<rect x="79" y="746" width="354" height="344" rx="26" fill="none" stroke="#111318" stroke-width="1.7" stroke-dasharray="9 6"/>
+<rect x="79" y="1090" width="354" height="346" rx="26" fill="none" stroke="#111318" stroke-width="1.7" stroke-dasharray="9 6"/>
+<rect x="765.0" y="284" width="370" height="32" fill="#fff"/>
+<rect x="95.0" y="704" width="322" height="32" fill="#fff"/>
+<path d="M720,316V266" stroke="#111318" stroke-width="2" fill="none"/>
+<text x="665.0" y="50" font-family="Liberation Sans, Arial, sans-serif" font-size="37" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">HiDCC: Hierarchical Decision-aware Context Compression</text>
+<text x="950" y="307" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Cross-Chunk Refinement Block</text>
+<text x="256" y="727" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Specification Conditioning</text>
+<text x="720" y="98" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Token-level KEEP scores</text>
+<text x="720" y="129" font-family="Liberation Serif, Times New Roman, serif" font-size="20" font-weight="normal" font-style="italic" text-anchor="middle" fill="#111318">p = (p<tspan dy="5" font-size="70%">1</tspan><tspan dy="-5">&#8203;</tspan>, …, p<tspan dy="5" font-size="70%">L</tspan><tspan dy="-5">&#8203;</tspan>) ∈ [0, 1]<tspan dy="-7" font-size="70%">L</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="720" y="184.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Softmax</text>
+<text x="720" y="250.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Linear (<tspan font-family="Liberation Serif, serif" font-style="italic">d</tspan> → 2)</text>
+<text x="866" y="238" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">KEEP / DROP</text>
+<text x="866" y="257" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" font-style="normal" text-anchor="start" fill="#111318">logits per token</text>
+<text x="732" y="287" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="normal" font-style="italic" text-anchor="start" fill="#111318">H<tspan dy="-7" font-size="70%">(N)</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="720" y="369.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Layer Norm</text>
+<text x="720" y="479.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Feed-Forward Network</text>
+<text x="720" y="505.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">768 → 3072 → 768 · GELU</text>
+<text x="720" y="592.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Layer Norm</text>
+<text x="720" y="706.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Token-Level Fusion</text>
+<text x="720" y="732.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">Multi-head cross-attention</text>
+<text x="824" y="848" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">Shared</text>
+<text x="824" y="866" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">chunk ID</text>
+<rect x="630" y="768" width="20" height="20" fill="#fff"/>
+<text x="640" y="785" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">V</text>
+<rect x="710" y="768" width="20" height="20" fill="#fff"/>
+<text x="720" y="785" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">K</text>
+<rect x="790" y="768" width="20" height="20" fill="#fff"/>
+<text x="800" y="785" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q</text>
+<text x="850" y="906.5" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Fusion memory  <tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">R</tspan><tspan dy="-7" font-size="70%">(b)</tspan><tspan dy="7">&#8203;</tspan> = [ <tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">G</tspan><tspan dy="-7" font-size="70%">(b)</tspan><tspan dy="7">&#8203;</tspan> ; <tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">A</tspan><tspan dy="-7" font-size="70%">(b)</tspan><tspan dy="7">&#8203;</tspan> ]</text>
+<text x="850" y="932.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">global slots  ·  verbatim anchors</text>
+<text x="732" y="983" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="start" fill="#111318">G<tspan dy="-7" font-size="70%">(b)</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="720" y="1019.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Joint Global Transformer</text>
+<text x="720" y="1045.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">2 bidirectional layers</text>
+<text x="720" y="1117.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Concat + stream embeddings</text>
+<text x="797" y="1167" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">Chunk ID</text>
+<text x="797" y="1184" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">+ slot ID</text>
+<text x="720" y="1239.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Conditioned State Pooling</text>
+<text x="720" y="1265.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318"><tspan font-family="Liberation Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan> = 16 slots / chunk</text>
+<text x="1012" y="983" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="start" fill="#7c4dcc">A<tspan dy="-7" font-size="70%">(b)</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="1077" y="1006" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">Chunk ID</text>
+<text x="1077" y="1023" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="start" fill="#111318">+ stream</text>
+<text x="1000" y="1078.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">LayerNorm × 2<tspan font-family="Liberation Serif, serif" font-style="italic">σ</tspan>(score)</text>
+<text x="1000" y="1136.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">MLP score → pick</text>
+<text x="1000" y="1162.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">whole sentences ≤ 64 tok / chunk</text>
+<text x="1000" y="1245.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Sentence–Spec Attention</text>
+<text x="1000" y="1271.0" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">Multi-head cross-attention</text>
+<text x="1126" y="1179" font-family="Liberation Serif, Times New Roman, serif" font-size="19" font-weight="bold" font-style="italic" text-anchor="middle" fill="#7c4dcc">c<tspan dy="5" font-size="70%">k</tspan><tspan dy="-5">&#8203;</tspan></text>
+<text x="1141" y="846" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="normal" font-style="italic" text-anchor="end" fill="#111318">H̃<tspan dy="-7" font-size="70%">(b−1)</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="938" y="1311" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" text-anchor="end" fill="#111318">sentence</text>
+<text x="938" y="1328" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" text-anchor="end" fill="#111318">means</text>
+<text x="1258" y="1176" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#7c4dcc">Broadcast:</text>
+<text x="1258" y="1196" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#7c4dcc">add c<tspan dy="5" font-size="70%">k</tspan><tspan dy="-5">&#8203;</tspan> to all</text>
+<text x="1258" y="1216" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#7c4dcc">tokens of</text>
+<text x="1258" y="1236" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#7c4dcc">sentence k</text>
+<text x="865" y="1352" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="normal" font-style="italic" text-anchor="middle" fill="#111318">H<tspan dy="-7" font-size="70%">(b−1)</tspan><tspan dy="7">&#8203;</tspan></text>
+<rect x="630" y="1299" width="20" height="22" fill="#fff"/>
+<text x="640" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q</text>
+<rect x="710" y="1299" width="20" height="22" fill="#fff"/>
+<text x="720" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">K</text>
+<rect x="770" y="1299" width="20" height="22" fill="#fff"/>
+<text x="780" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">V</text>
+<rect x="940" y="1299" width="20" height="22" fill="#fff"/>
+<text x="950" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q</text>
+<rect x="990" y="1299" width="20" height="22" fill="#fff"/>
+<text x="1000" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#7c4dcc">K</text>
+<rect x="1050" y="1299" width="20" height="22" fill="#fff"/>
+<text x="1060" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#7c4dcc">V</text>
+<text x="240" y="1490" font-family="Liberation Serif, Times New Roman, serif" font-size="20" font-weight="bold" font-style="italic" text-anchor="end" fill="#111318">H<tspan dy="-7" font-size="70%">D</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="334" y="1350" font-family="Liberation Serif, Times New Roman, serif" font-size="20" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q<tspan dy="5" font-size="70%">D</tspan><tspan dy="-5">&#8203;</tspan></text>
+<text x="256" y="1239.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Specification Pooling</text>
+<text x="256" y="1265.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318"><tspan font-family="Liberation Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">D</tspan><tspan dy="-5">&#8203;</tspan> = 16 slots / chunk</text>
+<text x="176" y="1167" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="end" fill="#111318">Chunk ID</text>
+<text x="176" y="1184" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="end" fill="#111318">+ slot ID</text>
+<text x="334" y="1080" font-family="Liberation Serif, Times New Roman, serif" font-size="20" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q<tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan></text>
+<rect x="168" y="1023" width="20" height="22" fill="#fff"/>
+<text x="178" y="1040" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">V</text>
+<rect x="168" y="1300" width="20" height="22" fill="#fff"/>
+<text x="178" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">V</text>
+<rect x="246" y="1023" width="20" height="22" fill="#fff"/>
+<text x="256" y="1040" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">K</text>
+<rect x="246" y="1300" width="20" height="22" fill="#fff"/>
+<text x="256" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">K</text>
+<rect x="324" y="1023" width="20" height="22" fill="#fff"/>
+<text x="334" y="1040" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q</text>
+<rect x="324" y="1300" width="20" height="22" fill="#fff"/>
+<text x="334" y="1317" font-family="Liberation Serif, Times New Roman, serif" font-size="18" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q</text>
+<text x="256" y="964.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Query Conditioning</text>
+<text x="256" y="990.0" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">Multi-head cross-attention</text>
+<text x="256" y="842.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Layer Norm</text>
+<text x="470" y="764" font-family="Liberation Serif, Times New Roman, serif" font-size="21" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Q̂<tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan></text>
+<text x="462" y="1099" font-family="Liberation Serif, Times New Roman, serif" font-size="21" font-weight="bold" font-style="italic" text-anchor="middle" fill="#111318">Z̃<tspan dy="-7" font-size="70%">D</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="268" y="1467" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" text-anchor="start" fill="#7c4dcc">all D tokens</text>
+<text x="256" y="1524.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Local Encoder</text>
+<text x="256" y="1550.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">LLMLingua-2 mBERT</text>
+<text x="256" y="1626.5" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318"><tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">P</tspan> specification chunks</text>
+<text x="256" y="1652.5" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">[CLS] <tspan font-family="Liberation Serif, serif" font-style="italic">D</tspan><tspan dy="5" font-size="70%">p</tspan><tspan dy="-5">&#8203;</tspan> [SEP]</text>
+<text x="720" y="1524.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Local Encoder</text>
+<text x="720" y="1550.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">LLMLingua-2 mBERT</text>
+<text x="720" y="1626.5" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318"><tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">M</tspan> state chunks</text>
+<text x="720" y="1652.5" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">[CLS] <tspan font-family="Liberation Serif, serif" font-style="italic">q</tspan> [SEP] <tspan font-family="Liberation Serif, serif" font-style="italic">S</tspan><tspan dy="5" font-size="70%">i</tspan><tspan dy="-5">&#8203;</tspan> [SEP]</text>
+<text x="734" y="1484" font-family="Liberation Serif, Times New Roman, serif" font-size="19" font-weight="normal" font-style="italic" text-anchor="start" fill="#111318">H<tspan dy="-7" font-size="70%">(0)</tspan><tspan dy="7">&#8203;</tspan></text>
+<text x="776" y="1484" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" text-anchor="start" fill="#111318">· State only</text>
+<text x="488" y="1536" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Shared weights</text>
+<text x="488" y="1620" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Question prefix <tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">q</tspan></text>
+<text x="488" y="1655" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">≤ 128 tokens</text>
+<text x="256" y="1711" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Specification <tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">D</tspan></text>
+<text x="256" y="1737" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">Question · Options · Criteria</text>
+<text x="720" y="1711" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">State <tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">S</tspan></text>
+<text x="720" y="1737" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">Long context</text>
+<text x="1258" y="870" font-family="Liberation Sans, Arial, sans-serif" font-size="30" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318"><tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">N</tspan>×</text>
+<text x="1258" y="900" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318"><tspan font-family="Liberation Serif, serif" font-style="italic" font-weight="bold">N</tspan> = 2</text>
+<text x="1258" y="926" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Independent</text>
+<text x="1258" y="945" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">block weights</text>
+<text x="1258" y="1290" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#7c4dcc">Attention + MLP</text>
+<text x="1258" y="1308" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#7c4dcc">shared by</text>
+<text x="1258" y="1326" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#7c4dcc">both blocks</text>
+<text x="256" y="190" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" font-style="normal" text-anchor="middle" fill="#111318">Example input and output</text>
+<text x="256" y="225" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" fill="#111318">When did Tom pay?</text>
+<text x="110.0" y="276" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">0.95</text>
+<text x="110.0" y="429" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">Tom</text>
+<text x="168.5" y="276" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">0.87</text>
+<text x="168.5" y="429" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">paid</text>
+<text x="227.0" y="276" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">0.14</text>
+<text x="227.0" y="429" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">$</text>
+<text x="285.5" y="276" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">0.09</text>
+<text x="285.5" y="429" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">50</text>
+<text x="344.0" y="276" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">0.76</text>
+<text x="344.0" y="429" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">in</text>
+<text x="402.5" y="276" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">0.98</text>
+<text x="402.5" y="429" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">May</text>
+<text x="160" y="470" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1b48b0">Input tokens</text>
+<text x="355" y="470" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d6b2a">KEEP scores</text>
+<text x="130" y="567" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" text-anchor="start" fill="#7c4dcc">Sentence-level spec reading</text>
+<text x="88" y="597" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#111318">Each sentence reads all specification tokens</text>
+<text x="88" y="619" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#111318">in each block. The result c<tspan dy="5" font-size="70%">k</tspan><tspan dy="-5">&#8203;</tspan> scores it as an</text>
+<text x="88" y="641" font-family="Liberation Sans, Arial, sans-serif" font-size="15.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#111318">anchor and is added to all of its tokens.</text></svg>

@@ -10,13 +10,18 @@ from typing import Any
 
 import tiktoken
 
-from ...models.settings import DEFAULT_SENTINEL_WINDOW_TOKENS
+from ...models.settings import DEFAULT_SENTINEL_PROBE, DEFAULT_SENTINEL_WINDOW_TOKENS
 from .sentence_budget import select_sentences
 
 MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
 MODEL_REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
 PROBE_ATTENTION = "decision_gateway_sentinel_sdpa"
-SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+|(?<=[。！？])|\n[ \t]*\n")
+# Sentence ends, optionally followed by a closing quote or bracket, and line breaks: records and
+# logs often have no sentence punctuation.
+SENTENCE_BOUNDARY = re.compile(r"""(?<=[.!?])\s+|(?<=[.!?]["'”’)\]])\s+|(?<=[。！？])|\n+""")
+# Longer unpunctuated runs, such as minified JSON, are cut so that part of them can fit the budget.
+MAX_SENTENCE_TOKENS = 128
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 _active_probe: ContextVar[tuple[int, int, list[Any]] | None] = ContextVar("sentinel_probe", default=None)
 
 
@@ -33,12 +38,32 @@ def _probe_attention(module, query, key, value, attention_mask, scaling, **kwarg
     return sdpa_attention_forward(module, query, key, value, attention_mask, scaling=scaling, **kwargs)
 
 
+def _load_probe(path: str | Path) -> tuple[list[float], float]:
+    path = Path(path).expanduser()
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
+    if not path.is_file():
+        raise FileNotFoundError(f"Sentinel probe not found: {path}")
+    probe = json.loads(path.read_text(encoding="utf-8"))
+    if missing := {"coefficients", "intercept"} - probe.keys():
+        raise ValueError(f"Sentinel probe {path} is missing: {', '.join(sorted(missing))}")
+    if probe.get("base_model", MODEL_ID) != MODEL_ID:
+        raise ValueError(f"Sentinel probe {path} was trained for {probe['base_model']}, not {MODEL_ID}")
+    return probe["coefficients"], probe["intercept"]
+
+
 class SentinelCompressor:
-    def __init__(self, device: str = "cpu", window_tokens: int = DEFAULT_SENTINEL_WINDOW_TOKENS) -> None:
+    def __init__(
+        self,
+        device: str = "cpu",
+        window_tokens: int = DEFAULT_SENTINEL_WINDOW_TOKENS,
+        probe: str | Path = DEFAULT_SENTINEL_PROBE,
+    ) -> None:
         import torch
         from transformers import AttentionInterface, AttentionMaskInterface, AutoModel, AutoTokenizer
         from transformers.masking_utils import sdpa_mask
 
+        coefficients, self._bias = _load_probe(probe)
         AttentionInterface.register(PROBE_ATTENTION, _probe_attention)
         AttentionMaskInterface.register(PROBE_ATTENTION, sdpa_mask)
         self._torch = torch
@@ -50,12 +75,10 @@ class SentinelCompressor:
             attn_implementation=PROBE_ATTENTION,
         ).eval().to(self._device)
         self._window_tokens = min(window_tokens, self._model.config.max_position_embeddings)
-        probe = json.loads(Path(__file__).with_name("sentinel_probe.json").read_text(encoding="utf-8"))
         width = self._model.config.num_hidden_layers * self._model.config.num_attention_heads
-        if len(probe["coefficients"]) != width:
+        if len(coefficients) != width:
             raise ValueError("Sentinel probe does not match the proxy's attention heads")
-        self._weights = torch.tensor(probe["coefficients"], dtype=torch.float32, device=self._device)
-        self._bias = probe["intercept"]
+        self._weights = torch.tensor(coefficients, dtype=torch.float32, device=self._device)
         self._encoding = tiktoken.get_encoding("cl100k_base")
         self._prefix = self._encode("Given the following information:")
         self._question_prefix = self._encode(
@@ -120,8 +143,7 @@ class SentinelCompressor:
             encoded = self._tokenizer(text, add_special_tokens=False, return_offsets_mapping=True, verbose=False)
             ids = encoded["input_ids"]
             offsets = encoded["offset_mapping"]
-            for start in range(0, len(ids), limit):
-                end = min(start + limit, len(ids))
+            for start, end in self._pieces(text, offsets, min(limit, MAX_SENTENCE_TOKENS)):
                 tokens = ids[start:end]
                 if used + len(tokens) > limit:
                     yield window
@@ -131,6 +153,20 @@ class SentinelCompressor:
                 used += len(tokens)
         if window:
             yield window
+
+    @staticmethod
+    def _pieces(text: str, offsets: list[tuple[int, int]], limit: int) -> Iterator[tuple[int, int]]:
+        """Token ranges of at most `limit`, cut before a space or after a separator when possible."""
+        start = 0
+        while len(offsets) - start > limit:
+            end = next(
+                (cut for cut in range(start + limit, start + limit // 2, -1)
+                 if text[offsets[cut][0]].isspace() or text[offsets[cut][0] - 1] in ",;|}]\t "),
+                start + limit,
+            )
+            yield start, end
+            start = end
+        yield start, len(offsets)
 
     def _score(self, context: list[int], spans: list[tuple[int, int]], suffix: list[int]) -> list[float]:
         torch = self._torch

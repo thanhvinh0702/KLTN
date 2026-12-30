@@ -7,7 +7,12 @@ from pathlib import Path
 from threading import Lock
 from types import SimpleNamespace
 
-from ...models.settings import DEFAULT_HCC_CHECKPOINT
+from ...models.settings import (
+    DEFAULT_HCC_CHECKPOINT,
+    DEFAULT_HIDCC_ANCHOR_CHECKPOINT,
+    DEFAULT_HIDCC_CHECKPOINT,
+    DEFAULT_HIDCC_SPEC_ANCHOR_CHECKPOINT,
+)
 from .base import CompressionInputError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -79,20 +84,40 @@ def _render(state: str, offsets: list[tuple[int, int]], selected: list[int]) -> 
     return " ".join(state[start:end] for start, end in intervals)
 
 
-class HCCCompressor:
-    def __init__(self, device: str = "cpu", checkpoint: str | Path = DEFAULT_HCC_CHECKPOINT) -> None:
+def _render_token_budget(state: str, encoding, tokenizer, ranked: list[int], budget: int) -> str:
+    # Boundary fragments can cost more tokens when the rendered state is encoded again.
+    offsets = encoding.offsets
+    keep = budget
+    while keep > 0:
+        compressed = _render(state, offsets, sorted(ranked[:keep]))
+        actual = len(tokenizer.encode(compressed, add_special_tokens=False).ids)
+        if actual <= budget:
+            return compressed
+        keep -= max(1, actual - budget)
+    return ""
+
+
+class _CrossChunkCompressor:
+    def __init__(self, device: str, checkpoint: str | Path, model_class: type) -> None:
         import torch
         from huggingface_hub import snapshot_download
         from tokenizers import Tokenizer
         from transformers import AutoModelForTokenClassification
 
-        from .hcc_model import HCCDual
-
         checkpoint_path = Path(checkpoint).expanduser()
         if not checkpoint_path.is_absolute():
             checkpoint_path = PROJECT_ROOT / checkpoint_path
         trained = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        missing = {"config", "model_state_dict", "encoder_model", "encoder_revision", "tokenizer_sha256"} - trained.keys()
+        if missing:
+            raise ValueError(f"Checkpoint {checkpoint_path} is missing: {', '.join(sorted(missing))}")
         config = SimpleNamespace(**trained["config"])
+        try:
+            model = self._build_model(model_class, config, trained)
+            model.load_state_dict(trained["model_state_dict"], strict=True)
+        except (AttributeError, KeyError, RuntimeError) as exc:
+            raise ValueError(f"Checkpoint {checkpoint_path} is incompatible with {model_class.__name__}") from exc
+
         encoder_path = Path(snapshot_download(
             repo_id=trained["encoder_model"],
             revision=trained["encoder_revision"],
@@ -139,10 +164,15 @@ class HCCCompressor:
             raise RuntimeError("HCC local encoder does not match the checkpoint configuration")
         self._encoder.requires_grad_(False).eval().to(self._device)
 
-        self._model = HCCDual(config)
-        self._model.load_state_dict(trained["model_state_dict"], strict=True)
-        self._model.requires_grad_(False).eval().to(self._device)
+        self._model = model.requires_grad_(False).eval().to(self._device)
         self._inference_lock = Lock()
+
+    def _build_model(self, model_class: type, config: SimpleNamespace, trained: dict):
+        return model_class(config)
+
+    def _model_inputs(self, state, state_offsets, state_chunks, query, specification, spec_offsets, spec_chunks) -> tuple:
+        """Extra hierarchy inputs derived from the source texts."""
+        return ()
 
     def compress(self, state: str, ratio: float, *, questions: dict | None = None) -> str:
         if ratio == 1:
@@ -173,30 +203,19 @@ class HCCCompressor:
         with self._inference_lock, torch.inference_mode():
             scores = None
             for query, specification in specifications:
-                current = self._score(state_ids, query, specification)
+                current = self._score(state, encoded, query, specification)
                 scores = current if scores is None else torch.maximum(scores, current)
             ranked = torch.argsort(scores, descending=True, stable=True).tolist()
 
-        # The ranking budget uses the same mBERT content tokens as training.
-        # Re-tokenization can change the cost of a boundary fragment; trim the
-        # lowest-ranked retained tokens if the rendered text exceeds the budget.
-        offsets = encoded.offsets
-        keep = budget
-        while keep > 0:
-            selected = sorted(ranked[:keep])
-            compressed = _render(state, offsets, selected)
-            actual = len(self._tokenizer.encode(compressed, add_special_tokens=False).ids)
-            if actual <= budget:
-                return compressed
-            keep -= max(1, actual - budget)
-        return ""
+        return _render_token_budget(state, encoded, self._tokenizer, ranked, budget)
 
-    def _score(self, state_ids: list[int], query: str, specification: str):
+    def _score(self, state: str, encoded, query: str, specification: str):
         torch = self._torch
+        state_ids = encoded.ids
         config = self._config
         query_ids = self._tokenizer.encode(query, add_special_tokens=False).ids[:config.question_cap]
-        specification_ids = self._tokenizer.encode(specification, add_special_tokens=False).ids
-        specification_chunks = _chunks(specification_ids, config.window - 2)
+        encoded_spec = self._tokenizer.encode(specification, add_special_tokens=False)
+        specification_chunks = _chunks(encoded_spec.ids, config.window - 2)
         state_chunks = _chunks(state_ids, config.window - len(query_ids) - 3)
         if max(len(specification_chunks), len(state_chunks)) > config.max_chunks_per_stream:
             raise CompressionInputError(
@@ -210,10 +229,13 @@ class HCCCompressor:
         # Match the notebook's mixed-precision hierarchy and original state ordering.
         autocast = (
             torch.autocast(device_type="cuda", dtype=self._dtype)
-            if self._device.type == "cuda" else nullcontext()
+            if self._dtype != torch.float32 else nullcontext()
         )
         with autocast:
-            logits = self._model(h_d, valid_d, h_s, valid_s)
+            logits = self._model(h_d, valid_d, h_s, valid_s, *self._model_inputs(
+                state, encoded.offsets, state_chunks,
+                query, specification, encoded_spec.offsets, specification_chunks,
+            ))
         if logits.shape != (len(state_ids), 2):
             raise RuntimeError("HCC token scores do not align with the original state")
         return logits.float().softmax(dim=-1)[:, 1]
@@ -254,3 +276,63 @@ class HCCCompressor:
         lengths = torch.tensor([len(chunk) for chunk in chunks], device=self._device)
         valid = torch.arange(padded.shape[1], device=self._device)[None, :] < lengths[:, None]
         return padded, valid
+
+
+class HCCCompressor(_CrossChunkCompressor):
+    def __init__(self, device: str = "cpu", checkpoint: str | Path = DEFAULT_HCC_CHECKPOINT) -> None:
+        from .hcc_model import HCCDual
+
+        super().__init__(device, checkpoint, HCCDual)
+
+
+class HiDCCCompressor(_CrossChunkCompressor):
+    def __init__(self, device: str = "cpu", checkpoint: str | Path = DEFAULT_HIDCC_CHECKPOINT) -> None:
+        from .hidcc_v2_model import HiDCCV2
+
+        super().__init__(device, checkpoint, HiDCCV2)
+
+
+class HiDCCAnchorCompressor(_CrossChunkCompressor):
+    """HiDCC v2 that also shares verbatim sentences between chunks."""
+
+    def __init__(self, device: str = "cpu", checkpoint: str | Path = DEFAULT_HIDCC_ANCHOR_CHECKPOINT) -> None:
+        from .hidcc_anchor_model import HiDCCAnchor
+
+        super().__init__(device, checkpoint, HiDCCAnchor)
+
+    def _build_model(self, model_class: type, config: SimpleNamespace, trained: dict):
+        # Pre- and post-norm weights have identical shapes, so the choice must be explicit.
+        return model_class(config, norm=trained["norm"], anchor_budget=trained["anchor_budget"])
+
+    def _model_inputs(self, state, state_offsets, state_chunks, query, specification, spec_offsets, spec_chunks) -> tuple:
+        from .hidcc_anchor_model import split_segments
+
+        return (split_segments(state, state_offsets, list(map(len, state_chunks)), self._model.anchor_budget),)
+
+
+class HiDCCSpecAnchorCompressor(_CrossChunkCompressor):
+    """Anchor variant that reads specification slots and chosen rule sentences."""
+
+    def __init__(self, device: str = "cpu", checkpoint: str | Path = DEFAULT_HIDCC_SPEC_ANCHOR_CHECKPOINT) -> None:
+        from .hidcc_anchor_model import HiDCCSpecAnchor
+
+        super().__init__(device, checkpoint, HiDCCSpecAnchor)
+
+    def _build_model(self, model_class: type, config: SimpleNamespace, trained: dict):
+        return model_class(
+            config, norm=trained["norm"], anchor_budget=trained["anchor_budget"],
+            spec_anchor_budget=trained["spec_anchor_budget"],
+        )
+
+    def _model_inputs(self, state, state_offsets, state_chunks, query, specification, spec_offsets, spec_chunks) -> tuple:
+        from .hidcc_anchor_model import SpecSegments, split_segments
+
+        limit = self._model.anchor_budget
+        # The serialized specification starts with the question text.
+        question_tokens = sum(start < len(query) for start, _ in spec_offsets)
+        return (
+            split_segments(state, state_offsets, list(map(len, state_chunks)), limit),
+            SpecSegments(
+                split_segments(specification, spec_offsets, list(map(len, spec_chunks)), limit), question_tokens
+            ),
+        )

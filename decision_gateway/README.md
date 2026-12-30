@@ -16,7 +16,7 @@ DecisionClient → API → DecisionService → UpstreamRepository → model endp
 - `models/console.py` định nghĩa schema request cho phần quản trị.
 - `models/settings.py` định nghĩa cấu hình đã được nạp của gateway.
 - `models/request_metrics.py` lưu thông tin định tuyến, nén và token cho log.
-- `service/compress/` định nghĩa interface nén state và các bộ nén Random, LLMLingua-2, LEAN, Sentinel, CPC, Provence và HCC-Dual.
+- `service/compress/` định nghĩa interface nén state và các bộ nén Random, LLMLingua-2, LEAN, Sentinel, CPC, Provence, HCC-Dual và HiDCC.
 - `repository/upstream.py` gửi HTTP POST, dùng chung HTTP client cho các request.
 - `repository/console.py` lưu cấu hình và phiên đăng nhập trong PostgreSQL.
 - `config/settings.py` đọc cấu hình gateway.
@@ -58,6 +58,12 @@ Nếu request bỏ qua `compression_strategy`, gateway dùng
   Với PyTorch hỗ trợ CUDA, đặt `GATEWAY_LLMLINGUA_DEVICE=cuda` để dùng GPU.
   `GATEWAY_LLMLINGUA_BATCH_SIZE` đặt số đoạn xử lý mỗi lượt trong một request.
   Trên GPU 4 GB có thể bắt đầu với batch `8` và chạy benchmark ở concurrency `1`.
+- `llmlingua2-prefix` dùng export từ notebook LLMLingua2 có conditioning.
+  `GATEWAY_LLMLINGUA_PREFIX_CHECKPOINT` nhận thư mục run hoặc thư mục
+  `best_model`. Gateway lấy tối đa 128 token đầu của specification từ
+  câu hỏi, các phương án và tiêu chí, rồi đặt prefix trước từng chunk state.
+  Ngân sách nén tính theo token mBERT của state. Strategy này dùng chung
+  cấu hình thiết bị và batch size với `llmlingua2`.
 - `lean` dùng checkpoint công khai `nlpai-lab/LEAN-base`. Cần `torch`,
   `transformers` và `huggingface_hub` trong môi trường Python. Gateway chỉ tải
   checkpoint ở request đầu tiên chọn LEAN. `GATEWAY_LEAN_DEVICE` mặc định là `cpu`
@@ -73,9 +79,14 @@ Nếu request bỏ qua `compression_strategy`, gateway dùng
   `questions[*].instructions` rồi giữ câu theo ngân sách `cl100k_base`.
   Cửa sổ mặc định là 32.768 token theo giới hạn của proxy, tính cả câu hỏi
   và template. `GATEWAY_SENTINEL_WINDOW_TOKENS` đặt cửa sổ nhỏ hơn khi cần.
+  State được tách theo dấu kết câu và xuống dòng. Đoạn dài hơn 128 token không có
+  chỗ tách (như JSON nén) được cắt nhỏ, ưu tiên cắt ở khoảng trắng hoặc dấu phân cách.
   `GATEWAY_SENTINEL_DEVICE` mặc định là `cpu` và có thể đặt `cuda`.
   Cần PyTorch và Transformers 5.x (`python -m pip install torch 'transformers>=5,<6'`).
   Hệ số probe được chuyển từ checkpoint công khai sang JSON và lưu cùng code.
+  `GATEWAY_SENTINEL_PROBE` chọn probe khác, ví dụ
+  `models/sentinel/synthetic-hcc-7epochs/probe_all_cases.json` do
+  `notebooks/modal_train_sentinel.py` huấn luyện.
   [Paper Sentinel](https://arxiv.org/abs/2505.23277) · [Checkpoint probe](https://huggingface.co/ReRaWo/Sentinel)
 - `cpc` dùng Llama 3.2 1B và LoRA CPC-1.0 công khai. Cài thêm
   `python -m pip install 'transformers>=5,<6' 'peft>=0.18,<1' 'sentence-splitter>=1.4,<2'`
@@ -98,7 +109,7 @@ Nếu request bỏ qua `compression_strategy`, gateway dùng
   hơn mục tiêu. Đặt threshold về `0` để chọn câu theo điểm và ngân sách khi
   benchmark cần so sánh ở tỷ lệ nén gần nhau.
   [Paper Provence](https://arxiv.org/abs/2501.16214) · [Checkpoint và giấy phép](https://huggingface.co/naver/provence-reranker-debertav3-v1)
-- `hcc` sử dụng HCC-Dual đã huấn luyện trên Synthetic HCC trong 3 epoch.
+- `hcc` chạy HCC-Dual v1.
   Cần `torch`, `transformers`, `tokenizers` và `huggingface_hub` trong môi trường Python.
   Gateway nạp checkpoint `models/hcc-dual/synthetic-hcc-3epochs/best.pt` và
   shared LLMLingua-2 encoder từ Hugging Face cache local trong request HCC đầu tiên.
@@ -113,6 +124,31 @@ Nếu request bỏ qua `compression_strategy`, gateway dùng
   Nén mức token có thể cắt các record JSONL. Bộ nén giới hạn số chunk theo
   positional capacity của checkpoint.
   [Notebook huấn luyện](../notebooks/hcc_dual_training.ipynb).
+- `hidcc` chạy HiDCC v2 với các refinement blocks và F3 fusion. Đặt
+  `GATEWAY_HIDCC_DEVICE=cuda` để dùng GPU.
+  `GATEWAY_HIDCC_CHECKPOINT` mặc định là
+  `models/hidcc-v2/synthetic-hcc-full-finetune-3epochs/best.pt`.
+  Đặt `DECISION_COMPRESSION_STRATEGY=hidcc` trong client để chạy benchmark.
+  [Notebook huấn luyện HiDCC v2](../notebooks/hidcc_v2_training.ipynb).
+- `hidcc-anchor` chạy HiDCC v2 có thêm anchor. Mỗi chunk chọn các câu hoặc record
+  quan trọng nhất, tối đa 64 token, để token ở mọi chunk đọc trực tiếp cùng với
+  các slot và toàn bộ token của specification. Anchor chỉ là bộ nhớ trao đổi giữa
+  các chunk, nên một câu được chọn làm anchor vẫn có thể bị bỏ khi nén.
+  Đặt `GATEWAY_HIDCC_ANCHOR_DEVICE=cuda` để dùng GPU.
+  `GATEWAY_HIDCC_ANCHOR_CHECKPOINT` mặc định là
+  `models/hidcc-v2-anchor/synthetic-hcc-joint-postnorm-7epochs/best.pt`.
+  Checkpoint phải có `config`, `norm`, `anchor_budget` và thông tin encoder.
+  Trên CUDA, model chạy bf16 như `hidcc` (fp16 nếu GPU không hỗ trợ bf16).
+- `hidcc-spec-anchor` chọn anchor của state như `hidcc-anchor`, và rút gọn cả
+  specification. Gateway chọn các câu luật liên quan nhất tới question, tối đa 512
+  token cho cả specification, rồi ghép với các slot. Mỗi câu của state đọc phần
+  rút gọn này, và kết quả được cộng vào mọi token của câu. State không đọc trực
+  tiếp toàn bộ token specification.
+  Đặt `GATEWAY_HIDCC_SPEC_ANCHOR_DEVICE=cuda` để dùng GPU.
+  `GATEWAY_HIDCC_SPEC_ANCHOR_CHECKPOINT` mặc định là
+  `models/hidcc-v2-anchor/synthetic-hcc-spec-anchor-prenorm-7epochs/best.pt`.
+  Checkpoint cần các trường như `hidcc-anchor` và thêm `spec_anchor_budget`.
+  [Kiến trúc](../docs/v4/hierarchical_cross_chunk_architecture_v4.md).
 
 Số token đo bởi model có thể khác vì backend dùng tokenizer riêng.
 

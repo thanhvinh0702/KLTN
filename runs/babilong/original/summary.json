@@ -1,0 +1,44 @@
+{
+  "task_counts": {
+    "choice": 500
+  },
+  "accuracy": 0.736,
+  "accuracy_samples": 500,
+  "exact_top_n_match": null,
+  "exact_top_n_samples": 0,
+  "ece": 0.05324000000000023,
+  "ece_bins": 10,
+  "ece_samples": 500,
+  "brier_score": null,
+  "brier_coverage": null,
+  "brier_samples": 0,
+  "samples": 500,
+  "status_counts": {
+    "ok": 500
+  },
+  "latency_ms": {
+    "samples": 500,
+    "mean": 356.00167962001433,
+    "p95": 436.37994500022614
+  },
+  "usage": {
+    "input_tokens": {
+      "total": 1500921,
+      "samples": 500
+    },
+    "output_tokens": {
+      "total": 27280,
+      "samples": 500
+    }
+  },
+  "benchmark": "mmdm",
+  "input": "data/babilong-500/cases.jsonl",
+  "base_url": "http://127.0.0.1:8000/v1/systemone",
+  "model": null,
+  "tasks": null,
+  "limit": null,
+  "concurrency": 8,
+  "planned_samples": 500,
+  "wall_seconds": 26.1227077249996,
+  "samples_per_second": 19.140435412118354
+}
